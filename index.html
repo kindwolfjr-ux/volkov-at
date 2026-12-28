@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aleksei Volkov</title>
-<meta name="description" content="Hello, World! It's Aleksei Volkov">
+<meta name="description" content="Hello World! It's Aleksei Volkov">
 <meta property="og:title" content="Aleksei Volkov">
-<meta property="og:description" content="Hello, World! It's Aleksei Volkov">
+<meta property="og:description" content="Hello World! It's Aleksei Volkov">
 <meta property="og:url" content="https://volkov.at/">
 <meta property="og:image" content="https://volkov.at/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,10 +36,10 @@
     color: var(--ink);
     font-family: "Volkov Print", "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
-  /* Sizes: the widest line is 4.92em on wide screens, 2.9em on tall ones. */
+  /* Sizes: the widest line is 4.7em on wide screens, 2.9em on tall ones. */
   h1 {
     margin: 0;
-    font-size: min((100vw - 2 * var(--pad)) / 4.92, (100svh - 2 * var(--pad)) / 2.75);
+    font-size: min((100vw - 2 * var(--pad)) / 4.7, (100svh - 2 * var(--pad)) / 2.75);
     font-weight: 400;
     line-height: 0.8;
     letter-spacing: -0.065em;
@@ -69,7 +69,7 @@
 </style>
 </head>
 <body>
-  <h1><span><b>Hello, </b><b>World! </b></span><span><b>It’s </b><b>Aleksei </b></span><span>Volkov</span></h1>
+  <h1><span><b>Hello </b><b>World! </b></span><span><b>It’s </b><b>Aleksei </b></span><span>Volkov</span></h1>
   <p>The full site is still in the making.</p>
   <canvas aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
@@ -85,7 +85,7 @@
 
   // Where the thread is pinned: x, y in em from the top left of the headline,
   // and how much slack it has on the way there. y = null is the top of the screen.
-  const WIDE = [[0.55, null], [2.12, 0.1, 1.12], [4.8, 0.58, 1.07], [3.2, 1.78, 1.12]];
+  const WIDE = [[0.55, null], [2.02, 0.1, 1.12], [4.6, 0.62, 1.07], [3.05, 1.78, 1.12]];
   const TALL = [[0.35, null], [2.75, -0.35, 1.12], [1.42, 1.62, 1.07], [2.7, 1.8, 1.14]];
   const TAIL = 0.7;     // loose end after the last pin, in em
 
@@ -113,11 +113,9 @@
     }
     const end = pts[pts.length - 1];
     for (let i = 1; i <= TAIL / STEP; i++) pts.push({ x: end.x, y: end.y + i * seg, pin: false });
-    // On wide screens a dot always sits on the pin next to the “!”, so none covers it.
-    const first = innerWidth <= innerHeight ? 4 : pts.findIndex(p => p.pin && p.x === pins[2].x) % EVERY;
     pts.forEach((p, i) => {
       p.px = p.x; p.py = p.y; p.i = i;
-      p.color = i % EVERY === first ? COLORS[(i - first) / EVERY % COLORS.length] : null;
+      p.color = i % EVERY === 4 ? COLORS[(i - 4) / EVERY % COLORS.length] : null;
     });
     for (let i = 0; i < 500; i++) step(0.94);
   }
